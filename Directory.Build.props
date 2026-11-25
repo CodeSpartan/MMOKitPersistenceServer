@@ -1,0 +1,14 @@
+<Project>
+  <!-- The project folder is shared by a Windows and a Linux install. Linux
+       builds use their own output folders so the two never overwrite each
+       other's build files. -->
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Linux'))">
+    <BaseIntermediateOutputPath>obj-linux/</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin-linux/</BaseOutputPath>
+  </PropertyGroup>
+  <!-- Each OS must also ignore the other's folders, or it would compile the
+       other side's generated .cs files (duplicate attributes). -->
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**;bin-linux/**;obj-linux/**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>
